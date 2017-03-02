@@ -1,5 +1,3 @@
-# API
-
 ## RATING
 
 ### Show Ratings `GET v1/ratings`
