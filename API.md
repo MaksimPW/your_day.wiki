@@ -15,6 +15,7 @@
 **Response `200`**
   **Body:** `[{"id":1,"day":"2017-02-27","value":5}, {"id":2,"day":"2017-02-28","value":9}]`
 
+***
 ### Show Rating `GET v1/ratings/:id`
 
 Показывает оценку пользователя за один день по `id`.
@@ -31,6 +32,7 @@
 **Response `404`**
   **Body:** `{"status":404,"error":"Not Found"}`
 
+***
 ### Show Rating  `GET v1/ratings/:date`
 
 Показывает оценку пользователя за один день по `date`.
@@ -46,7 +48,8 @@
 
 **Response `404`**
   **Body:** `{"status":404,"error":"Not Found"}`
- 
+
+***
 ### Create Rating `POST v1/ratings`
 
 Создает или обновляет(если уже была создана) оценку пользователя за выбранный день.
@@ -71,5 +74,5 @@
 **Response `422`**
  **Body:** `{"errors":{"value":["is not included in the list"]}}`
 
-
+***
 ### Update Rating `PATCH v1/ratings/:id`
