@@ -1,3 +1,58 @@
+## BASIS
+
+Запросы к API отправляются/получаются в `json` формате. В них должен присутствовать Header `Content-Type: application/json`
+
+Для полноценного доступа к серверу, пользователь должен авторизоваться. Подробнее: `POST /auth/sign_in`
+
+Если пользователь не авторизован, ему приходит ответ: `{"errors": ["Authorized users only."]}`
+
+***
+### Sign in `POST /auth/sign_in`
+
+Авторизация пользователя.
+
+При успешной авторизации пользователь получает в ответе Headers, которые нужно будет вставлять в Headers следующих запросов.
+
+**Пример Headers:**
+
+```
+"access-token": "wwwww",
+"token-type":   "Bearer",
+"client":       "xxxxx",
+"expiry":       "yyyyy",
+"uid":          "zzzzz"
+```
+
+ **Data Params**
+  
+| Param      | Type   | Required | Example    | Description
+| :-------- | :----: | :------: | :-------- | :---------
+| email      | string | true    | `user@example.com` | email
+| password   | string | true    | `********` | password      
+
+**Request `200`**
+ **Body:** `{"email": "user@example.com", "password":"12345678"}`
+
+**Response `200`**
+**Body**:
+```
+{  "data":
+ {
+    "id": 3,
+    "email": "user@example.com",
+    "provider": "email",
+    "uid": "user@example.com",
+    "name": null,
+    "nickname": null,
+    "image": null
+  }
+}
+```
+***
+### Sign up `POST /auth`
+
+***
+
 ## RATING
 
 Оценка пользователя. Каждый день Господин Пользователь может поставить оценку своего дня.
