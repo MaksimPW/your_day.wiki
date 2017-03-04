@@ -92,3 +92,12 @@
 | Param      | Type   | Required | Example    | Description
 | :--------: | :----: | :------: | :--------: | :---------
 | rating     | array  | true     | `{"value":10}` | Данные оценки
+
+**Request `200`**
+ **Body:** `{"id":9,"rating":{"value":9}}`
+
+**Response `200`**
+ **Body:** `{"id":9,"day":"2017-03-20","value":9}`
+ 
+**Response `422`**
+ **Body:** `{"errors":{"value":["is not included in the list"]}}`
