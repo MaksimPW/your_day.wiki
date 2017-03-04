@@ -84,7 +84,7 @@
 **Params**
 
 | Param      | Type   | Required | Example    | Description
-| :--------: | :----: | :------: | :--------: | :---------
+| :--------: | :----: | :------: | :--------: | :---------:
 | id         | number/string  | true    | `1`/`2017-02-01` | id / date
 
 **Data Params**
