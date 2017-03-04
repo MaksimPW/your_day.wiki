@@ -48,11 +48,78 @@
   }
 }
 ```
+
+> **Примечание:** Более подробную информацию по работе с токенами можно посмотреть в описании gem [devise_token_auth](https://github.com/lynndylanhurley/devise_token_auth)
+
 ***
 ### Sign up `POST /auth`
 
-***
+Регистрация пользователя с помощью email.
 
+ **Data Params**
+  
+| Param      | Type   | Required | Example    | Description
+| :-------- | :----: | :------: | :-------- | :---------
+| email      | string | true    | `user@example.com` | email
+| password   | string | true    | `********` | password      
+| password_confirmation   | string | true    | `********` | password confirmation
+
+**Request `200`**
+ **Body:** `{"email": "user@example.com", "password": "12345678", "password_confirmation": "12345678"}`
+
+**Response `200`**
+```
+{
+  "status": "success",
+  "data": {
+    "id": 4,
+    "email": "user@example.com",
+    "provider": "email",
+    "uid": "user@example.com",
+    "created_at": "2017-03-04T12:22:39.625Z",
+    "updated_at": "2017-03-04T12:22:39.787Z",
+    "name": null,
+    "nickname": null,
+    "image": null
+  }
+}
+```
+
+**Response `422`**
+```
+{
+  "status": "error",
+  "data": {
+    "id": null,
+    "created_at": null,
+    "updated_at": null,
+    "provider": "email",
+    "uid": "",
+    "name": null,
+    "nickname": null,
+    "image": null,
+    "email": "user@example.com"
+  },
+  "errors": {
+    "password_confirmation": [
+      "doesn't match Password"
+    ],
+    "password": [
+      "is too short (minimum is 8 characters)"
+    ],
+    "email": [
+      "has already been taken"
+    ],
+    "full_messages": [
+      "Password confirmation doesn't match Password",
+      "Password is too short (minimum is 8 characters)",
+      "Email has already been taken"
+    ]
+  }
+}
+```
+
+***
 ## RATING
 
 Оценка пользователя. Каждый день Господин Пользователь может поставить оценку своего дня.
